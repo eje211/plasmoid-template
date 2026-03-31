@@ -7,8 +7,6 @@ set(CMAKE_AUTOMOC ON)
 find_package(ECM REQUIRED NO_MODULE)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 
-# Set KDE install dir variables before Qt6 or Plasma pull in KDEInstallDirs,
-# to suppress the "got its value from CMAKE_INSTALL_*" warnings.
 set(KDE_INSTALL_BINDIR      ${CMAKE_INSTALL_PREFIX}/bin)
 set(KDE_INSTALL_SBINDIR     ${CMAKE_INSTALL_PREFIX}/sbin)
 set(KDE_INSTALL_LIBDIR      ${CMAKE_INSTALL_PREFIX}/lib)
@@ -23,38 +21,37 @@ set(KDE_INSTALL_MANDIR      ${CMAKE_INSTALL_PREFIX}/share/man)
 set(KDE_INSTALL_INFODIR     ${CMAKE_INSTALL_PREFIX}/share/info)
 set(KDE_INSTALL_SYSCONFDIR  ${CMAKE_INSTALL_PREFIX}/etc)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Qml)
+find_package(Qt6 REQUIRED COMPONENTS Core Qml Quick)
 find_package(KF6 REQUIRED COMPONENTS Config)
 find_package(Plasma REQUIRED)
 
-add_library(helloworld_plugin SHARED
-    src/plugin.cpp
-    src/helloworldprovider.cpp
+qt_policy(SET QTP0001 NEW)
+
+qt_add_qml_module(helloworld_plugin
+        URI org.kde.plasma.helloworld
+        VERSION 1.0
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/helloworld
+        SOURCES
+            src/helloworldprovider.h
+            src/helloworldprovider.cpp
 )
 
-target_link_libraries(helloworld_plugin
+target_link_libraries(helloworld_plugin PRIVATE
     Qt6::Core
     Qt6::Qml
 )
 
-install(TARGETS helloworld_plugin
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
-
-install(FILES qmldir
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
-
-install(DIRECTORY ${CMAKE_SOURCE_DIR}/
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.helloworld
-    FILES_MATCHING
-    PATTERN "contents/*"
-    PATTERN "metadata.json"
+target_include_directories(helloworld_plugin PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 install(TARGETS helloworld_plugin
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
 
-install(FILES qmldir
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
+install(FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/helloworld/qmldir
+        ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/helloworld/helloworld_plugin.qmltypes
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
 
 install(FILES metadata.json
     DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.helloworld)
