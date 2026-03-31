@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.kde.plasma.helloworld
+Exec=/home/eeytan/.local/share/plasma/plasmoids/org.kde.plasma.helloworld/contents/code/hello_world_service.py
+
