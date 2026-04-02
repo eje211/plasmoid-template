@@ -8,6 +8,10 @@ QString HelloWorldProvider::message()
     return QStringLiteral("Hello World!");
 }
 
-QString HelloWorldProvider::fact() {
+QString HelloWorldProvider::NewReading() {
     return QStringLiteral("Hello World!");
+}
+
+void HelloWorldProvider::UpdateReading() {
+
 }

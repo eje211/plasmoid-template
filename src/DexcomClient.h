@@ -22,6 +22,7 @@ private:
     LOCATION location;
     const GlucoseReading  *glucoseReading_;
     QNetworkAccessManager *manager = new QNetworkAccessManager(this);
+    void NewReading();
 
 public:
     explicit DexcomClient(const DexcomIdentity& dexcom_identity, LOCATION location=US);
@@ -35,12 +36,16 @@ public:
     void GetAccountId();
     void GetSessionId();
     void GetGlucoseReading();
+    void StartTimer();
 
 private slots:
     void SetAccountId();
     void SetSessionId();
     void SetGlucoseReading();
     void replyError(QNetworkReply::NetworkError code);
+
+signals:
+    void ReadingReady();
 };
 
 #endif //HELLO_WORLD_PLASMOID_DEXCOM_FOLLOW_H
