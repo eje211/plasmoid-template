@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(hello-world-plasmoid)
+project(dexcom-monitor-plasmoid)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_AUTOMOC ON)
@@ -27,10 +27,10 @@ find_package(Plasma REQUIRED)
 
 qt_policy(SET QTP0001 NEW)
 
-qt_add_qml_module(helloworld_plugin
-        URI org.kde.plasma.helloworld
+qt_add_qml_module(dexcommonitor_plugin
+        URI org.kde.plasma.dexcommonitor
         VERSION 1.0
-        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/helloworld
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/dexcommonitor
         SOURCES
             src/Constants.h
             src/DexcomClient.cpp
@@ -38,30 +38,30 @@ qt_add_qml_module(helloworld_plugin
             src/DexcomIdentity.cpp
             src/DexcomIdentity.h
             src/GlucoseReading.h
-            src/helloworldprovider.cpp
-            src/helloworldprovider.h
+            src/DexcomMonitor.cpp
+            src/DexcomMonitor.h
 )
 
-target_link_libraries(helloworld_plugin PRIVATE
+target_link_libraries(dexcommonitor_plugin PRIVATE
     Qt6::Core
     Qt6::Qml
     Qt6::Network
 )
 
-target_include_directories(helloworld_plugin PRIVATE
+target_include_directories(dexcommonitor_plugin PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-install(TARGETS helloworld_plugin
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
+install(TARGETS dexcommonitor_plugin
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/dexcommonitor)
 
 install(FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/helloworld/qmldir
-        ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/helloworld/helloworld_plugin.qmltypes
-        DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/helloworld)
+        ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/dexcommonitor/qmldir
+        ${CMAKE_CURRENT_BINARY_DIR}/org/kde/plasma/dexcommonitor/dexcommonitor_plugin.qmltypes
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/dexcommonitor)
 
 install(FILES metadata.json
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.helloworld)
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor)
 
 install(FILES contents/ui/main.qml
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.helloworld/contents/ui)
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)

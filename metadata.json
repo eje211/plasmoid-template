@@ -1,11 +1,11 @@
 {
   "KPlugin": {
-    "Id": "org.kde.plasma.helloworld",
-    "Name": "Hello World",
-    "Description": "Displays Hello World from C++",
+    "Id": "org.kde.plasma.dexcommonitor",
+    "Name": "Dexcom Monitor",
+    "Description": "Shows Dexcom GCM values",
     "Version": "1.0",
-    "License": "GPL-3.0",
-    "Authors": [{"Name": "Emmanuel Eytan", "Email": "eje211@gmail.com"}],
+    "License": "GPL-2.0-or-later",
+    "Authors": [{"Name": "You", "Email": "you@example.com"}],
     "Category": "Utilities"
   },
   "X-Plasma-API-Minimum-Version": "6.0",
