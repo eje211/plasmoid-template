@@ -11,5 +11,6 @@ class HelloWorldProvider : public QObject
 
 public:
     explicit HelloWorldProvider(QObject *parent = nullptr);
-    [[nodiscard]] QString message() const;
+    [[nodiscard]] static QString message() ;
+    [[nodiscard]] static QString fact();
 };
