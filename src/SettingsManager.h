@@ -1,0 +1,16 @@
+//
+// Created by eeytan on 2026-04-02.
+//
+
+#ifndef HELLO_WORLD_PLASMOID_SETTINGSMANAGER_H
+#define HELLO_WORLD_PLASMOID_SETTINGSMANAGER_H
+
+
+
+class SettingsManager {
+
+};
+
+
+
+#endif //HELLO_WORLD_PLASMOID_SETTINGSMANAGER_H

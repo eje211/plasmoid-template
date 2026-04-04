@@ -24,6 +24,7 @@ set(KDE_INSTALL_SYSCONFDIR  ${CMAKE_INSTALL_PREFIX}/etc)
 find_package(Qt6 REQUIRED COMPONENTS Core Qml Quick)
 find_package(KF6 REQUIRED COMPONENTS Config)
 find_package(Plasma REQUIRED)
+find_package(Qt6Keychain REQUIRED)
 
 qt_policy(SET QTP0001 NEW)
 
@@ -40,12 +41,16 @@ qt_add_qml_module(dexcommonitor_plugin
             src/GlucoseReading.h
             src/DexcomMonitor.cpp
             src/DexcomMonitor.h
+            src/SettingsManager.cpp
+            src/SettingsManager.h
 )
 
 target_link_libraries(dexcommonitor_plugin PRIVATE
     Qt6::Core
     Qt6::Qml
     Qt6::Network
+    KF6::ConfigCore
+    qt6keychain
 )
 
 target_include_directories(dexcommonitor_plugin PRIVATE
