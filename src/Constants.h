@@ -57,7 +57,7 @@ enum DEXCOM_PATHS {
 };
 
 inline const QHash<DEXCOM_PATHS, QString> DexcomPaths = {
-    { ACCOUNT_ID_FROM_NAME_PATH, "/General/LoginPublisherAccountByName" },
+    { ACCOUNT_ID_FROM_NAME_PATH, "/General/AuthenticatePublisherAccount" },
     { SESSION_FROM_ACCOUNT_ID_PATH, "/General/LoginPublisherAccountById" },
     { GET_GLUCOSE_READING_PATH, "/Publisher/ReadPublisherLatestGlucoseValues" },
     { SESSION_ID_PARAMETER_NAME, "sessionId" },

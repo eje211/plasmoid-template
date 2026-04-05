@@ -22,7 +22,7 @@ QJsonDocument DexcomIdentity::toGetAccountId() const {
     QJsonObject jsonObject;
     jsonObject.insert("accountName", username);
     jsonObject.insert("password", password);
-    jsonObject.insert("applicationId", APPLICATION_ID.toString());
+    jsonObject.insert("applicationId", APPLICATION_ID.toString(QUuid::WithoutBraces));
     jsonDocument.setObject(jsonObject);
     return jsonDocument;
 }
@@ -30,9 +30,9 @@ QJsonDocument DexcomIdentity::toGetAccountId() const {
 QJsonDocument DexcomIdentity::toGetSessionId() const {
     QJsonDocument jsonDocument;
     QJsonObject jsonObject;
-    jsonObject.insert("accountId", accountId.toString());
+    jsonObject.insert("accountId", accountId.toString(QUuid::WithoutBraces));
     jsonObject.insert("password", password);
-    jsonObject.insert("applicationId", APPLICATION_ID.toString());
+    jsonObject.insert("applicationId", APPLICATION_ID.toString(QUuid::WithoutBraces));
     jsonDocument.setObject(jsonObject);
     return jsonDocument;
 }
@@ -40,7 +40,7 @@ QJsonDocument DexcomIdentity::toGetSessionId() const {
 QJsonDocument DexcomIdentity::toGlucoseReading() const {
     QJsonDocument jsonDocument;
     QJsonObject jsonObject;
-    jsonObject.insert("sessionId", sessionId.toString());
+    jsonObject.insert("sessionId", sessionId.toString(QUuid::WithoutBraces));
     jsonObject.insert("maxCount", MAX_COUNT);
     jsonObject.insert("minutes", MINUTES);
     jsonDocument.setObject(jsonObject);

@@ -22,11 +22,15 @@ set(KDE_INSTALL_INFODIR     ${CMAKE_INSTALL_PREFIX}/share/info)
 set(KDE_INSTALL_SYSCONFDIR  ${CMAKE_INSTALL_PREFIX}/etc)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Qml Quick)
-find_package(KF6 REQUIRED COMPONENTS Config)
+find_package(KF6 REQUIRED COMPONENTS Config CoreAddons)
+find_package(KF6Config REQUIRED)
 find_package(Plasma REQUIRED)
 find_package(Qt6Keychain REQUIRED)
 
-qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0001 OLD)
+
+set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/dexcommonitor")
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 
 qt_add_qml_module(dexcommonitor_plugin
         URI org.kde.plasma.dexcommonitor
@@ -57,7 +61,7 @@ target_include_directories(dexcommonitor_plugin PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-install(TARGETS dexcommonitor_plugin
+install(TARGETS dexcommonitor_plugin dexcommonitor_pluginplugin
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/dexcommonitor)
 
 install(FILES
@@ -68,5 +72,18 @@ install(FILES
 install(FILES metadata.json
     DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor)
 
-install(FILES contents/ui/main.qml
+install(FILES contents/ui/main.qml contents/ui/configGeneral.qml
     DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)
+
+install(CODE "
+    file(READ \"\${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/dexcommonitor/qmldir\" QMLDIR_CONTENTS)
+    string(REGEX REPLACE \"prefer [^\n]*\n\" \"\" QMLDIR_CONTENTS \"\${QMLDIR_CONTENTS}\")
+    file(WRITE \"\${CMAKE_INSTALL_PREFIX}/lib/qml/org/kde/plasma/dexcommonitor/qmldir\" \"\${QMLDIR_CONTENTS}\")
+")
+
+# ADD THIS new install rule:
+install(FILES contents/config/config.qml
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/config)
+
+install(FILES contents/config/main.xml
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/config)

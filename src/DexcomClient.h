@@ -7,7 +7,6 @@
 #ifndef HELLO_WORLD_PLASMOID_DEXCOM_FOLLOW_H
 #define HELLO_WORLD_PLASMOID_DEXCOM_FOLLOW_H
 
-#include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QObject>
 
@@ -17,11 +16,6 @@
 
 class DexcomClient: public QObject {
     Q_OBJECT
-private:
-    DexcomIdentity dexcomIdentity_;
-    LOCATION location;
-    const GlucoseReading  *glucoseReading_;
-    QNetworkAccessManager *manager = new QNetworkAccessManager(this);
 
 public:
     explicit DexcomClient(const DexcomIdentity& dexcom_identity, LOCATION location=US);
@@ -32,6 +26,18 @@ public:
     void dexcomIdentity(DexcomIdentity const& dexcomIdentity) {
         dexcomIdentity_ = dexcomIdentity;
     }
+
+    void fetchAll();
+
+signals:
+    void glucoseReadingReady(GlucoseReading reading);
+    void fetchError(const QString &message);
+
+private:
+    DexcomIdentity dexcomIdentity_;
+    LOCATION location_;
+    QNetworkAccessManager *manager_ = new QNetworkAccessManager(this);
+
     void GetAccountId();
     void GetSessionId();
     void GetGlucoseReading();

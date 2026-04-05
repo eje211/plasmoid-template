@@ -10,11 +10,10 @@
 
 #include "Constants.h"
 
-struct GlucoseReading: public QObject
+struct GlucoseReading
 {
-    Q_OBJECT
 public:
-    GlucoseReading();
+    GlucoseReading() = default;
 
     GlucoseReading(const int mg, QString trend) :
         mg(mg),
