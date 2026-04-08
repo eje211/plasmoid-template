@@ -22,7 +22,7 @@ set(KDE_INSTALL_INFODIR     ${CMAKE_INSTALL_PREFIX}/share/info)
 set(KDE_INSTALL_SYSCONFDIR  ${CMAKE_INSTALL_PREFIX}/etc)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Qml Quick)
-find_package(KF6 REQUIRED COMPONENTS Config CoreAddons)
+find_package(KF6 REQUIRED COMPONENTS Config CoreAddons WidgetsAddons)
 find_package(KF6Config REQUIRED)
 find_package(Plasma REQUIRED)
 find_package(Qt6Keychain REQUIRED)
@@ -54,6 +54,7 @@ target_link_libraries(dexcommonitor_plugin PRIVATE
     Qt6::Qml
     Qt6::Network
     KF6::ConfigCore
+    KF6::WidgetsAddons
     qt6keychain
 )
 
@@ -72,7 +73,7 @@ install(FILES
 install(FILES metadata.json
     DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor)
 
-install(FILES contents/ui/main.qml contents/ui/configGeneral.qml
+install(FILES contents/ui/main.qml contents/ui/configGeneral.qml contents/ui/MonitorDisplay.qml
     DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)
 
 install(CODE "

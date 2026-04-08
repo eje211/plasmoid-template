@@ -56,7 +56,7 @@ void DexcomClient::GetGlucoseReading()
     QNetworkReply *reply =  manager_->get(request, data);
 
     connect(reply, &QNetworkReply::errorOccurred, this, &DexcomClient::replyError);
-    connect(reply, &QNetworkReply::finished, this, &DexcomClient::SetGlucoseReading);
+    connect(reply, &QNetworkReply::finished, this, &DexcomClient::SetGlucoseReading );
 }
 
 void DexcomClient::SetAccountId() {

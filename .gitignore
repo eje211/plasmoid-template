@@ -54,3 +54,6 @@ compile_commands.json
 *_qmlcache.qrc
 
 /build
+/CMakeLists.txt.qtds
+/build_qtcreator/
+
