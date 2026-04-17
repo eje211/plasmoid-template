@@ -8,6 +8,7 @@
     "Authors": [{"Name": "You", "Email": "you@example.com"}],
     "Category": "Utilities"
   },
+  "KPackageStructure": "Plasma/Applet",
   "X-Plasma-API-Minimum-Version": "6.0",
   "X-Plasma-MainScript": "ui/main.qml",
   "X-Plasma-HasConfigurationInterface": true

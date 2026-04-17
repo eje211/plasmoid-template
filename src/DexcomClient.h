@@ -1,9 +1,3 @@
-/*
-  Dexcom_follow.h - Library for following blood glucous levels of a dexcom sensor remotely.
-  Created by Michael J. Hynes 1st August 2023.
-  Released into the public domain.
-*/
-
 #ifndef HELLO_WORLD_PLASMOID_DEXCOM_FOLLOW_H
 #define HELLO_WORLD_PLASMOID_DEXCOM_FOLLOW_H
 
@@ -30,7 +24,8 @@ public:
     void fetchAll();
 
 signals:
-    void glucoseReadingReady(GlucoseReading reading);
+    void glucoseReadingReady(QList<GlucoseReading*> graphData);
+    void graphDataReady(QList<GlucoseReading*> graphData);
     void fetchError(const QString &message);
 
 private:

@@ -8,29 +8,45 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.dexcommonitor 1.0
 
 PlasmoidItem {
-    id: plasmoid
+    id: root
     preferredRepresentation: fullRepresentation
-    anchors.fill: parents
-    width: Kirigami.Units.gridUnit * 10
-    height: Kirigami.Units.gridUnit * 4
-    fullRepresentation: MonitorDisplay {}
+    anchors.fill: parent
+
+    function startMonitor() {
+        monitor.start("eje211@gmail.com", SettingsManager.password)
+    }
 
     Component.onCompleted: {
-        monitor.start("eje211@gmail.com", SettingsManager.password)
-        // monitor.start(Plasmoid.configuration.username, SettingsManager.password)
+        console.log("error value:", monitor.error)
+        startMonitor()
+    }
+
+    Connections {
+        target: Plasmoid.configuration
+        function onUsernameChanged() {
+            startMonitor()
+        }
     }
 
     Connections {
         target: SettingsManager
-
         function onPasswordChanged() {
-            monitor.start("eje211@gmail.com", SettingsManager.password)
-            //            monitor.start(Plasmoid.configuration.username, SettingsManager.password)
+            startMonitor()
         }
+    }
 
-        // fullRepresentation: PlasmaComponents.Label {
-        //     text: monitor.error ? monitor.error : (monitor.reading ? monitor.reading : "Loading...")
-        //     font.pixelSize: 18
-        // }
+    DexcomMonitor {
+        id: monitor
+    }
+
+    fullRepresentation: MonitorDisplay {
+        Layout.minimumWidth: Kirigami.Units.gridUnit * 20
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 15
+        Layout.preferredWidth: Kirigami.Units.gridUnit * 20
+        Layout.preferredHeight: Kirigami.Units.gridUnit * 15
+        error: monitor.error
+        unitSelected: 0
+        trend: monitor.trend
+        graphData: monitor.graphData
     }
 }

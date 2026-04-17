@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   fill="#000000"
+   width="800px"
+   height="800px"
+   viewBox="0 0 256 256"
+   id="Flat"
+   version="1.1"
+   sodipodi:docname="DoubleUp.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.99875"
+     inkscape:cx="399.49937"
+     inkscape:cy="400"
+     inkscape:window-width="1920"
+     inkscape:window-height="1008"
+     inkscape:window-x="1920"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="Flat" />
+  <g
+     inkscape:groupmode="layer"
+     id="layer5"
+     inkscape:label="Layer 1" />
+  <g
+     inkscape:groupmode="layer"
+     id="layer6"
+     inkscape:label="Layer 2">
+    <path
+       d="m 118.20571,123.06152 c -0.55719,2.98924 -1.86979,4.93832 -3.32578,4.93848 h -18 v 80 c -0.0045,8.83237 -3.225434,15.9899 -7.2,16 h -36 c -3.974566,-0.0101 -7.195454,-7.16763 -7.2,-16 V 128 H 28.479931 c -3.207115,-7.3e-4 -4.813232,-8.61708 -2.545753,-13.65723 l 43.200002,-96 c 1.406234,-3.123029 3.685266,-3.123029 5.0915,0 l 43.2,96 c 1.02933,2.28851 1.33716,5.72933 0.78003,8.71875 z"
+       id="path1-2"
+       style="stroke-width:0.67082"
+       sodipodi:nodetypes="cccccccccccccc" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer7"
+     inkscape:label="Layer 3">
+    <path
+       d="m 229.56571,123.06152 c -0.55719,2.98924 -1.86979,4.93832 -3.32578,4.93848 h -18 v 80 c -0.005,8.83237 -3.22543,15.9899 -7.2,16 h -36 c -3.97457,-0.0101 -7.19545,-7.16763 -7.2,-16 v -80 h -18 c -3.20711,-7.3e-4 -4.81323,-8.61708 -2.54575,-13.65723 l 43.2,-96 c 1.40623,-3.123029 3.68527,-3.123029 5.0915,0 l 43.2,96 c 1.02933,2.28851 1.33716,5.72933 0.78003,8.71875 z"
+       id="path1-7"
+       style="stroke-width:0.67082"
+       sodipodi:nodetypes="cccccccccccccc" />
+  </g>
+</svg>

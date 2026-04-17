@@ -8,9 +8,10 @@
 #include <QString>
 #include <quuid.h>
 
-const int MAX_COUNT = 1;
-const int MINUTES = 1440;
-const double MG_TO_MMOL_RATIO = 0.555;
+constexpr int MAX_COUNT = 20;
+constexpr int MINUTES = 1440;
+constexpr double MG_TO_MMOL_RATIO = 0.555;
+constexpr int FETCH_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 
 enum LOCATION {
     US = 0,         // United States
@@ -45,6 +46,23 @@ inline const QHash<QString, QString> DexcomTrendDirections = {
     { "RateOutOfRange", "-" }, // unconfirmed
 };
 
+enum UNITS {
+    MG_DL = 0,
+    MMOL_L = 1
+};
+
+enum class JSON_KEYS {
+    VALUE,
+    TREND,
+    DATE_TIME,
+};
+
+inline const QHash<JSON_KEYS, QString> JsonKeys = {
+    { JSON_KEYS::VALUE, "Value" },
+    { JSON_KEYS::TREND, "Trend" },
+    { JSON_KEYS::DATE_TIME, "DT" },
+};
+
 enum DEXCOM_PATHS {
     ACCOUNT_ID_FROM_NAME_PATH,
     SESSION_FROM_ACCOUNT_ID_PATH,
@@ -55,6 +73,7 @@ enum DEXCOM_PATHS {
     DEFAULT_MAXIMUM_COUNT,
     MAXIMUM_COUNT_PARAMETER_NAME,
 };
+
 
 inline const QHash<DEXCOM_PATHS, QString> DexcomPaths = {
     { ACCOUNT_ID_FROM_NAME_PATH, "/General/AuthenticatePublisherAccount" },

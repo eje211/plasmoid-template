@@ -1,7 +1,5 @@
 #include "DexcomMonitor.h"
 
-static const int FETCH_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
-
 DexcomMonitor::DexcomMonitor(QObject *parent):
     QObject(parent),
     timer_(new QTimer(this)) {
@@ -10,7 +8,6 @@ DexcomMonitor::DexcomMonitor(QObject *parent):
     });
 }
 
-QString DexcomMonitor::reading() const { return reading_; }
 QString DexcomMonitor::error() const { return error_; }
 
 void DexcomMonitor::start(const QString &username, const QString &password)
@@ -24,16 +21,30 @@ void DexcomMonitor::start(const QString &username, const QString &password)
     timer_->start(FETCH_INTERVAL_MS);
 }
 
-void DexcomMonitor::onGlucoseReadingReady(const GlucoseReading& glucoseReading)
-{
-    reading_ = QString("%1 mg/dL %2").arg(glucoseReading.mg).arg(glucoseReading.trendSymbol());
+void DexcomMonitor::onGlucoseReadingReady(
+        const QList<GlucoseReading*>& graphData) {
+    GlucoseReading *glucoseReading = graphData.last();
+    trend_ = glucoseReading->trend();
+    graphData_ = graphData;
     error_.clear();
-    emit readingChanged();
+    emit graphDataChanged();
+    emit glucoseReading->trendChanged();
+    emit errorChanged();
 }
 
-
-void DexcomMonitor::onFetchError(const QString &message)
-{
+void DexcomMonitor::onFetchError(const QString &message) {
     error_ = message;
     emit errorChanged();
+}
+
+QString DexcomMonitor::unit() const {
+    return mg_dl_ ? "mg/dL" : "mmol/L";
+}
+
+QString DexcomMonitor::trend() const {
+    return trend_;
+}
+
+QList<GlucoseReading*> DexcomMonitor::graphData() const {
+    return graphData_;
 }

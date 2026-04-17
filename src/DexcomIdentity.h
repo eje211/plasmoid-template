@@ -2,8 +2,8 @@
 // Created by eeytan on 2026-03-31.
 //
 
-#ifndef HELLO_WORLD_PLASMOID_DEXCOMIDENTITY_H
-#define HELLO_WORLD_PLASMOID_DEXCOMIDENTITY_H
+#ifndef HELLO_WORLD_PLASMOID_DEXCOM_IDENTITY_H
+#define HELLO_WORLD_PLASMOID_DEXCOM_IDENTITY_H
 #include <qjsonobject.h>
 #include <QString>
 
@@ -14,8 +14,8 @@ struct DexcomIdentity {
     QUuid accountId = QUuid();
     QUuid sessionId = QUuid();
 
-    DexcomIdentity(const QString& username, const QString& password);
-    DexcomIdentity(const QString& username, const QString& password, const QUuid& sessionId);
+    DexcomIdentity(QString  username, QString  password);
+    DexcomIdentity(QString  username, QString  password, const QUuid& sessionId);
 
     [[nodiscard]]
     QJsonDocument toGetAccountId() const;
@@ -27,4 +27,4 @@ struct DexcomIdentity {
 
 
 
-#endif //HELLO_WORLD_PLASMOID_DEXCOMIDENTITY_H
+#endif //HELLO_WORLD_PLASMOID_DEXCOM_IDENTITY_H

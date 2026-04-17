@@ -2,13 +2,11 @@
 // Created by eeytan on 2026-04-02.
 //
 
-#ifndef HELLO_WORLD_PLASMOID_SETTINGSMANAGER_H
-#define HELLO_WORLD_PLASMOID_SETTINGSMANAGER_H
+#ifndef HELLO_WORLD_PLASMOID_SETTINGS_MANAGER_H
+#define HELLO_WORLD_PLASMOID_SETTINGS_MANAGER_H
 
 #include <QtQml/qqmlregistration.h>
 #include <QQmlEngine>
-#include <KSharedConfig>
-#include <KConfigGroup>
 
 class SettingsManager : public QObject
 {
@@ -36,4 +34,4 @@ private:
 
 
 
-#endif //HELLO_WORLD_PLASMOID_SETTINGSMANAGER_H
+#endif //HELLO_WORLD_PLASMOID_SETTINGS_MANAGER_H

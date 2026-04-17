@@ -5,7 +5,10 @@
     <kcfgfile name=""/>
     <group name="General">
         <entry name="username" type="String">
-            <default></default>
+            <default />
+        </entry>
+        <entry name="unit" type="int">
+            <default>0</default>
         </entry>
     </group>
 </kcfg>

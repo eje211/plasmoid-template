@@ -4,16 +4,18 @@
 
 #include "DexcomIdentity.h"
 
+#include <utility>
+
 #include "Constants.h"
 
-DexcomIdentity::DexcomIdentity(const QString& username, const QString& password) :
-    username(username),
-    password(password)
+DexcomIdentity::DexcomIdentity(QString  username, QString  password) :
+    username(std::move(username)),
+    password(std::move(password))
 {}
 
-DexcomIdentity::DexcomIdentity(const QString& username, const QString& password, const QUuid& sessionId):
-    username(username),
-    password(password),
+DexcomIdentity::DexcomIdentity(QString  username, QString  password, const QUuid& sessionId):
+    username(std::move(username)),
+    password(std::move(password)),
     sessionId(sessionId)
 {}
 
