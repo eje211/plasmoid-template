@@ -13,11 +13,11 @@ PlasmoidItem {
     anchors.fill: parent
 
     function startMonitor() {
-        monitor.start("eje211@gmail.com", SettingsManager.password)
+        monitor.start(Plasmoid.configuration.username, SettingsManager.password)
+        // monitor.start("eje211@gmail.com", SettingsManager.password)
     }
 
     Component.onCompleted: {
-        console.log("error value:", monitor.error)
         startMonitor()
     }
 
@@ -45,8 +45,8 @@ PlasmoidItem {
         Layout.preferredWidth: Kirigami.Units.gridUnit * 20
         Layout.preferredHeight: Kirigami.Units.gridUnit * 15
         error: monitor.error
-        unitSelected: 0
         trend: monitor.trend
         graphData: monitor.graphData
+        unit: 0
     }
 }

@@ -30,6 +30,7 @@ void DexcomMonitor::onGlucoseReadingReady(
     emit graphDataChanged();
     emit glucoseReading->trendChanged();
     emit errorChanged();
+    emit trendChanged();
 }
 
 void DexcomMonitor::onFetchError(const QString &message) {
