@@ -9,6 +9,14 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 
 include(KDEInstallDirs)
 
+# ssKDE_INSTALL_QMLDIR varies by platform:
+# Arch:   lib/qt/qml   -> we need lib/qt6/qml
+# Fedora: lib64/qml    -> we need lib64/qt6/qml
+# Replace everything after lib[64]/ with qt6/qml
+string(REGEX REPLACE "(lib[^/]*)/.*" "\\1/qt6/qml" KDE_INSTALL_QMLDIR "${KDE_INSTALL_QMLDIR}")
+
+message(STATUS "Full QMLDIR = ${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_QMLDIR}")
+
 set(QT_DEFAULT_MAJOR_VERSION 6)
 
 set(KDE_INSTALL_BINDIR      ${CMAKE_INSTALL_PREFIX}/bin)
