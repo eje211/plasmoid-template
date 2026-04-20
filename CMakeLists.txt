@@ -7,6 +7,8 @@ set(CMAKE_AUTOMOC ON)
 find_package(ECM REQUIRED NO_MODULE)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 
+include(KDEInstallDirs)
+
 set(KDE_INSTALL_BINDIR      ${CMAKE_INSTALL_PREFIX}/bin)
 set(KDE_INSTALL_SBINDIR     ${CMAKE_INSTALL_PREFIX}/sbin)
 set(KDE_INSTALL_LIBDIR      ${CMAKE_INSTALL_PREFIX}/lib)
@@ -20,7 +22,6 @@ set(KDE_INSTALL_LOCALEDIR   ${CMAKE_INSTALL_PREFIX}/share/locale)
 set(KDE_INSTALL_MANDIR      ${CMAKE_INSTALL_PREFIX}/share/man)
 set(KDE_INSTALL_INFODIR     ${CMAKE_INSTALL_PREFIX}/share/info)
 set(KDE_INSTALL_SYSCONFDIR  ${CMAKE_INSTALL_PREFIX}/etc)
-set(KDE_INSTALL_QMLDIR      ${CMAKE_INSTALL_PREFIX}/lib/qt6/qml)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Qml Quick)
 find_package(KF6 REQUIRED COMPONENTS Config CoreAddons WidgetsAddons)
@@ -89,3 +90,5 @@ install(FILES contents/config/main.xml
 
 install(DIRECTORY contents/images
         DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents)
+
+message(STATUS "Full QMLDIR = ${CMAKE_INSTALL_PREFIX}/${KDE_INSTALL_QMLDIR}")
