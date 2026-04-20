@@ -45,8 +45,8 @@ PlasmoidItem {
         Layout.preferredWidth: Kirigami.Units.gridUnit * 20
         Layout.preferredHeight: Kirigami.Units.gridUnit * 15
         error: monitor.error
-        unitSelected: 0
         trend: monitor.trend
         graphData: monitor.graphData
+        unit: 0
     }
 }

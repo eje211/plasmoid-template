@@ -4,11 +4,20 @@
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
     <kcfgfile name=""/>
     <group name="General">
-        <entry name="username" type="String">
-            <default />
+        <entry name="unit" type="Enum">
+            <label>Reading unit</label>
+            <choices>
+                <choice name="mg/dl">
+                    <label>mg/dl</label>
+                </choice>
+                <choice name="mmol/l">
+                    <label>mmol/l</label>
+                </choice>
+            </choices>
+            <default>mg/dl</default>
         </entry>
-        <entry name="unit" type="int">
-            <default>0</default>
+        <entry name="username" type="String">
+            <label>Username</label>
         </entry>
     </group>
 </kcfg>

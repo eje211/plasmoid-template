@@ -23,7 +23,7 @@ GridLayout {
     property int reading: -1
     property string error: ""
     property string trend: ""
-    property int unitSelected: 0
+    property int unit: 0
     property list<GlucoseReading> graphData: []
     readonly property int expectedTimeGap: 5 * 60 * 1000 // Five minutes in milliseconds
     readonly property int markerRadius: 3
@@ -31,6 +31,9 @@ GridLayout {
     readonly property real upperTargetRange: 180
     readonly property real lowerTargetRange: 70
     readonly property list<string> units: ["mg/dl", "mmol/l"]
+    // mg/dl / 18 = mmol/l.
+    // For example, 90mg/dl = (90 / 18) mmol/l = 5.0 mmol/l
+    readonly property int ml2mmolRatio: 18
 
     function hasLoaded() {
         return reading !== -1
@@ -43,6 +46,21 @@ GridLayout {
 
     function maxX() {
         return main.graphData.length === 0 ? 0 : main.graphData.length - 1
+    }
+
+    function localReading(reading) {
+        let ratio = 0
+        switch (unitSelected) {
+            case 0: // mg/dl
+                ratio = 1
+                break
+            case 1: // mmol/l
+                ratio = mgdl2mmolRatio
+                break
+            default:
+                ratio = 1
+        }
+        return reading * ratio
     }
 
     function resetAreaSeries() {
