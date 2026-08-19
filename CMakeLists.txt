@@ -78,7 +78,13 @@ install(FILES metadata.json
     DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor)
 
 install(FILES contents/ui/main.qml contents/ui/configGeneral.qml contents/ui/MonitorDisplay.qml
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)
+
+install(FILES contents/ui/main.qml contents/ui/configGeneral.qml contents/ui/Error.qml
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)
+
+install(FILES contents/ui/main.qml contents/ui/configGeneral.qml contents/ui/Waiting.qml
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/share/plasma/plasmoids/org.kde.plasma.dexcommonitor/contents/ui)
 
 # ADD THIS new install rule:
 install(FILES contents/config/config.qml

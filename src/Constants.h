@@ -46,11 +46,6 @@ inline const QHash<QString, QString> DexcomTrendDirections = {
     { "RateOutOfRange", "-" }, // unconfirmed
 };
 
-enum UNITS {
-    MG_DL = 0,
-    MMOL_L = 1
-};
-
 enum class JSON_KEYS {
     VALUE,
     TREND,
@@ -82,8 +77,8 @@ inline const QHash<DEXCOM_PATHS, QString> DexcomPaths = {
     { SESSION_ID_PARAMETER_NAME, "sessionId" },
     { DEFAULT_MINUTES, "3600" },
     { MINUTES_PARAMETER_NAME, "minutes" },
-    { DEFAULT_MAXIMUM_COUNT, "1" },
-    { MAXIMUM_COUNT_PARAMETER_NAME, "maxcount" },
+    { DEFAULT_MAXIMUM_COUNT, "10" },
+    { MAXIMUM_COUNT_PARAMETER_NAME, "maxCount" },
 };
 
 #endif // CONSTANTS_H

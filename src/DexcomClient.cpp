@@ -20,6 +20,7 @@ void DexcomClient::GetAccountId()
 {
     QNetworkRequest request;
     const QUrl path = DexcomServers[location_] + DexcomPaths[ACCOUNT_ID_FROM_NAME_PATH];
+    qDebug() << "path: " << path;
     request.setUrl(path);
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     const QByteArray data = dexcomIdentity_.toGetAccountId().toJson();
@@ -37,6 +38,7 @@ void DexcomClient::GetSessionId()
     request.setUrl(path);
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     const QByteArray data = dexcomIdentity_.toGetSessionId().toJson();
+    qDebug() << "JSON data: " << data;
 
     QNetworkReply *reply =  manager_->post(request, data);
 
@@ -51,6 +53,8 @@ void DexcomClient::GetGlucoseReading() {
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     const QByteArray data = dexcomIdentity_.toGlucoseReading().toJson();
 
+    qDebug() << "Glucose reading data: " << data;
+
     const QNetworkReply *reply =  manager_->post(request, data);
 
     connect(reply, &QNetworkReply::errorOccurred, this, &DexcomClient::replyError);
@@ -60,6 +64,7 @@ void DexcomClient::GetGlucoseReading() {
 void DexcomClient::SetAccountId() {
     auto *reply = qobject_cast<QNetworkReply *>(sender());
     auto data = reply->readAll();
+    qDebug() << "set account data: " << data;
     reply->deleteLater();
     if (reply->error() != QNetworkReply::NoError) {
         emit fetchError("Auth failed: " + QString(data));
@@ -77,6 +82,7 @@ void DexcomClient::SetAccountId() {
 void DexcomClient::SetSessionId() {
     auto *reply = qobject_cast<QNetworkReply *>(sender());
     const auto data = reply->readAll();
+    qDebug() << "set session id: " << data;
     reply->deleteLater();
     if (reply->error() != QNetworkReply::NoError) {
         emit fetchError("Auth failed: " + QString(data));
@@ -100,6 +106,7 @@ void DexcomClient::SetGlucoseReading() {
     }
 
     auto data = reply->readAll();
+    qDebug() << "Glucose reading respons: " << data;
     QJsonDocument json = QJsonDocument::fromJson (data);
     QJsonArray readings = json.array();
     if (readings.isEmpty()) {

@@ -50,12 +50,12 @@ GridLayout {
 
     function localReading(reading) {
         let ratio = 0
-        switch (unitSelected) {
+        switch (main.unit) {
             case 0: // mg/dl
                 ratio = 1
                 break
             case 1: // mmol/l
-                ratio = mgdl2mmolRatio
+                ratio = ml2mmolRatio
                 break
             default:
                 ratio = 1
@@ -125,7 +125,7 @@ GridLayout {
                 Label {
                     visible: hasLoaded()
                     font.pixelSize: 30
-                    text: main.units[main.unitSelected]
+                    text: main.units[main.unit]
                 }
             }
             ColumnLayout {

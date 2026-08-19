@@ -8,6 +8,10 @@
 #include <QtQml/qqmlregistration.h>
 #include <QQmlEngine>
 
+/*!
+ * This class is used to save the password in the KDE wallet, as opposed to
+ * plain text. The password should never be stored as plain text anywhere.
+ */
 class SettingsManager : public QObject
 {
     Q_OBJECT
@@ -20,6 +24,7 @@ public:
     static SettingsManager *create(QQmlEngine *engine, QJSEngine *scriptEngine);
     explicit SettingsManager(QObject *parent = nullptr);
 
+    [[nodiscard]]
     QString password() const;
 
     Q_INVOKABLE void savePassword(const QString &password);
@@ -29,6 +34,7 @@ signals:
     void passwordChanged();
 
 private:
+    //! The actual, unencrypted password.
     QString m_password;
 };
 

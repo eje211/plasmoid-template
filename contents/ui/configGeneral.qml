@@ -10,7 +10,11 @@ import org.kde.plasma.dexcommonitor 1.0
 
 KCM.SimpleKCM {
     property alias cfg_username: usernameField.text
-    property alias cfg_unit:  unitButton.currentIndex
+    property string cfg_usernameDefault: ""
+    property int cfg_unit:  0
+    property int cfg_unitDefault:  0
+    property alias cfg_waitTime: waitTimeField.text
+    property int cfg_waitTimeDefault: 5
 
     Kirigami.FormLayout {
         anchors.left: parent.left
@@ -36,26 +40,37 @@ KCM.SimpleKCM {
         }
 
         Component.onCompleted: {
+            console.log("username from config:", Plasmoid.configuration.username)
+            console.log("cfg_username value:", cfg_username)
+            console.log("usernameField.text:", usernameField.text)
             passwordField.text = SettingsManager.password
-            cfg_unit = SettingsManager.unit
         }
+
+        TextField {
+            id: waitTimeField
+            Kirigami.FormData.label: "Minutes between polling:"
+            validator: IntValidator {
+                bottom: 1
+                top: 20
+            }
+        }
+
         Item {
             height: 10 * Kirigami.Units.gridUnits
         }
-        ColumnLayout: FormCard.FormCard {
-            FormCard.FormButtonDelegate {
-                id: unitButton
-                model: [
-                    "mg/dl",
-                    "mmol/l"
-                ]
-                onCurrentIndexChanged: {
-                    cfg_unit = currentIndex
-                }
-                Component.onCompleted: {
-                    currentIndex = Plasmmoid.configuration.unit
-                }
-                text: "Readings unit"
+
+        ColumnLayout {
+            Kirigami.FormData.label: "Unit:"
+
+            PlasmaComponents.RadioButton {
+                text: "mg/dL"
+                checked: cfg_unit === 0
+                onToggled: if (checked) cfg_unit = 0
+            }
+            PlasmaComponents.RadioButton {
+                text: "mmol/L"
+                checked: cfg_unit === 1
+                onToggled: if (checked) cfg_unit = 1
             }
         }
     }
