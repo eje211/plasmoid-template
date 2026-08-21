@@ -22,8 +22,8 @@ DexcomIdentity::DexcomIdentity(QString  username, QString  password, const QUuid
 QJsonDocument DexcomIdentity::toGetAccountId() const {
     QJsonDocument jsonDocument;
     QJsonObject jsonObject;
-    jsonObject.insert("accountName", "eje211@gmail.com"); // username);
-    jsonObject.insert("password", "rU6cSRUiv-z!mU8");// password);
+    jsonObject.insert("accountName", username);
+    jsonObject.insert("password", password);
     jsonObject.insert("applicationId", APPLICATION_ID.toString(QUuid::WithoutBraces));
     jsonDocument.setObject(jsonObject);
     qDebug() << jsonDocument;

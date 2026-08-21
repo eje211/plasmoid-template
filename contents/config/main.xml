@@ -16,9 +16,6 @@
             </choices>
             <default>mg/dl</default>
         </entry>
-        <entry name="waitTime" type="Int">
-            <label>Wait time between checks</label>
-        </entry>
         <entry name="username" type="String">
             <label>Username</label>
         </entry>
